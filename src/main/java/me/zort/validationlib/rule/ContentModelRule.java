@@ -11,6 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,7 @@ public class ContentModelRule implements Rule {
     }
 
     public static ContentModelRule of(Rule... subRules) {
-        return new ContentModelRule(List.of(subRules));
+        return new ContentModelRule(Arrays.asList(subRules));
     }
 
     @Override
@@ -74,9 +75,11 @@ public class ContentModelRule implements Rule {
             String elementPath = step.getPath() + "[" + i + "]";
 
             ConfigurationSection tempConfig = new MemoryConfiguration();
-            if (element instanceof ConfigurationSection section) {
+            if (element instanceof ConfigurationSection) {
+                ConfigurationSection section = (ConfigurationSection) element;
                 tempConfig.createSection(elementPath, section.getValues(true));
-            } else if (element instanceof Map<?, ?> map) {
+            } else if (element instanceof Map<?, ?>) {
+                Map<?, ?> map = (Map<?, ?>) element;
                 tempConfig.createSection(elementPath, map);
             } else if (element != null) {
                 tempConfig.set(elementPath, element);
@@ -103,7 +106,7 @@ public class ContentModelRule implements Rule {
 
     @Override
     public Iterable<Condition> getConditions() {
-        return List.of(
+        return Arrays.asList(
                 ExistsCondition.getInstance(),
                 Condition.any(
                         PassesRuleCondition.of(Rule.section()),

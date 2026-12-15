@@ -6,7 +6,7 @@ import me.zort.validationlib.condition.Condition;
 import me.zort.validationlib.condition.ExistsCondition;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.Arrays;
 
 public class IntegerRule implements Rule {
     private static final IntegerRule INSTANCE = new IntegerRule();
@@ -26,7 +26,7 @@ public class IntegerRule implements Rule {
 
     @Override
     public Iterable<Condition> getConditions() {
-        return List.of(
+        return Arrays.asList(
                 ExistsCondition.getInstance()
         );
     }

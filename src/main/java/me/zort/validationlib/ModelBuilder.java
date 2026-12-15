@@ -3,7 +3,11 @@ package me.zort.validationlib;
 import me.zort.validationlib.rule.Rule;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /**
  * A builder class for creating a {@link Model}.

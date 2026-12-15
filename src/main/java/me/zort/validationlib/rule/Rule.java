@@ -6,8 +6,8 @@ import me.zort.validationlib.ValidationContext;
 import me.zort.validationlib.condition.Condition;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
 
 /**
  * Represents a validation rule.
@@ -83,7 +83,7 @@ public interface Rule {
     }
 
     static Rule element(Rule... rules) {
-        return new ContentModelRule(List.of(rules));
+        return new ContentModelRule(Arrays.asList(rules));
     }
 
     static Rule number() {
@@ -103,7 +103,7 @@ public interface Rule {
     }
 
     static Rule target(String targetPath, Rule... rules) {
-        return new TargetRule(targetPath, List.of(rules));
+        return new TargetRule(targetPath, Arrays.asList(rules));
     }
 
     static IfRule.IfRuleBuilder onlyIf(Rule... conditionRules) {

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -200,7 +200,7 @@ class TypeAndPresenceValidationTest {
         @Test
         @DisplayName("Should pass for valid list of items")
         void shouldPassForList() {
-            config.set("allowed-ips", List.of("127.0.0.1", "10.0.0.1"));
+            config.set("allowed-ips", Arrays.asList("127.0.0.1", "10.0.0.1"));
             Model model = Model.builder()
                     .path("allowed-ips", Rule.list())
                     .build();

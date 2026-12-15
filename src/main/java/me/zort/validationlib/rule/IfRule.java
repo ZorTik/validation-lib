@@ -7,7 +7,9 @@ import me.zort.validationlib.condition.Condition;
 import me.zort.validationlib.condition.PassesRuleCondition;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @AllArgsConstructor
 public class IfRule implements Rule {
@@ -18,11 +20,11 @@ public class IfRule implements Rule {
         private final List<Rule> conditionRules;
 
         public IfRuleBuilder(Rule... conditionRules) {
-            this.conditionRules = List.of(conditionRules);
+            this.conditionRules = Arrays.asList(conditionRules);
         }
 
         public IfRule then(Rule... thenRules) {
-            return new IfRule(conditionRules, List.of(thenRules));
+            return new IfRule(conditionRules, Arrays.asList(thenRules));
         }
     }
 
@@ -42,6 +44,6 @@ public class IfRule implements Rule {
         return conditionRules
                 .stream()
                 .map(PassesRuleCondition::of)
-                .toList();
+                .collect(Collectors.toList());
     }
 }

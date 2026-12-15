@@ -4,6 +4,7 @@ import me.zort.validationlib.rule.Rule;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -75,7 +76,8 @@ class ModelBuilderTest {
                 .build();
 
         Map<String, Iterable<Rule>> rules = model.getRules();
-        assertThrows(UnsupportedOperationException.class, () -> rules.put("new.path", List.of()));
+        assertThrows(UnsupportedOperationException.class,
+                () -> rules.put("new.path", Collections.emptyList()));
     }
 
     @Test
@@ -265,4 +267,3 @@ class ModelBuilderTest {
         assertThrows(NullPointerException.class, () -> baseModel.extend(null));
     }
 }
-

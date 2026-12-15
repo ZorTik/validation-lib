@@ -8,7 +8,7 @@ import me.zort.validationlib.condition.ExistsCondition;
 import me.zort.validationlib.condition.PassesRuleCondition;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.Arrays;
 
 @Getter
 public class MinRule implements Rule {
@@ -39,7 +39,7 @@ public class MinRule implements Rule {
 
     @Override
     public Iterable<Condition> getConditions() {
-        return List.of(
+        return Arrays.asList(
                 ExistsCondition.getInstance(),
                 PassesRuleCondition.of(Rule.number())
         );

@@ -8,7 +8,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,7 +33,7 @@ class ListElementAndSectionRecordValidationTest {
         @Test
         @DisplayName("Should pass when all list elements satisfy element rules")
         void shouldPassWhenAllListElementsAreValid() {
-            config.set("tags", List.of("alpha", "beta", "gamma"));
+            config.set("tags", Arrays.asList("alpha", "beta", "gamma"));
 
             Model model = Model.builder()
                     .path("tags", Rule.required(), Rule.list(), Rule.element(Rule.string()))
@@ -44,7 +45,7 @@ class ListElementAndSectionRecordValidationTest {
         @Test
         @DisplayName("Should fail when a list element violates element rules")
         void shouldFailWhenListElementIsInvalid() {
-            config.set("tags", List.of("alpha", 12345, "gamma"));
+            config.set("tags", Arrays.asList("alpha", 12345, "gamma"));
 
             Model model = Model.builder()
                     .path("tags", Rule.required(), Rule.list(), Rule.element(Rule.string()))
@@ -62,7 +63,7 @@ class ListElementAndSectionRecordValidationTest {
         @Test
         @DisplayName("Should pass when list elements satisfy multiple rules like type and bounds")
         void shouldPassForMultipleElementRules() {
-            config.set("scores", List.of(10, 20, 30));
+            config.set("scores", Arrays.asList(10, 20, 30));
 
             Model model = Model.builder()
                     .path("scores", Rule.required(), Rule.list(), Rule.element(Rule.integer(), Rule.min(10)))
@@ -74,7 +75,7 @@ class ListElementAndSectionRecordValidationTest {
         @Test
         @DisplayName("Should fail when list element violates bounds rule")
         void shouldFailWhenListElementViolatesBounds() {
-            config.set("scores", List.of(10, 5, 30));
+            config.set("scores", Arrays.asList(10, 5, 30));
 
             Model model = Model.builder()
                     .path("scores", Rule.required(), Rule.list(), Rule.element(Rule.integer(), Rule.min(10)))
@@ -92,10 +93,13 @@ class ListElementAndSectionRecordValidationTest {
         @Test
         @DisplayName("Should validate list elements against a complex Model using Rule.element(Model)")
         void shouldValidateListElementsWithModel() {
-            config.set("users", List.of(
-                    Map.of("name", "Alice", "age", 25),
-                    Map.of("name", "Bob", "age", -5)
-            ));
+            Map<String, Object> alice = new HashMap<>();
+            alice.put("name", "Alice");
+            alice.put("age", 25);
+            Map<String, Object> bob = new HashMap<>();
+            bob.put("name", "Bob");
+            bob.put("age", -5);
+            config.set("users", Arrays.asList(alice, bob));
 
             Model userModel = Model.builder()
                     .path("name", Rule.required(), Rule.string())
